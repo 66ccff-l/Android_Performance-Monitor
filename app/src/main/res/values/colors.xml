@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#0B0E0A</color>
+    <color name="surface">#141913</color>
+    <color name="surface_2">#1B211A</color>
+    <color name="stroke">#2A3328</color>
+    <color name="text">#F2F6ED</color>
+    <color name="text_dim">#9AA595</color>
+    <color name="text_faint">#657061</color>
+    <color name="accent">#8FD3FF</color>
+    <color name="accent_2">#A8E6C9</color>
+    <color name="accent_deep">#5FB6F2</color>
+    <color name="warn">#FFC36B</color>
+    <color name="danger">#FF7B72</color>
+    <color name="ok">#A8E6C9</color>
+    <color name="button_text">#07120C</color>
+    <color name="pill_ok_bg">#1D3A2B</color>
+    <color name="pill_warn_bg">#3A2D1A</color>
+    <color name="pill_neutral_bg">#252D23</color>
+    <color name="transparent">#00000000</color>
+    <color name="icon_bg">#10150E</color>
+</resources>
