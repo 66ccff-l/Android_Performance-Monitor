@@ -80,7 +80,7 @@ public final class MainActivity extends Activity {
         TextView version = findViewById(R.id.version);
         version.setText("v" + BuildConfig.VERSION_NAME);
         TextView footer = findViewById(R.id.footer_version);
-        footer.setText("仅供本机性能调试 · v" + BuildConfig.VERSION_NAME);
+        footer.setText("负载监视器 · v" + BuildConfig.VERSION_NAME);
 
         mode = Prefs.execMode(this);
         addShizukuListeners();

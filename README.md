@@ -63,9 +63,19 @@ gradlew.bat assembleRelease
 
 Linux / macOS 如果 `gradlew` 没有执行权限，先运行 `chmod +x gradlew`。
 
-APK 位于 `app/build/outputs/apk/release/app-release.apk`。
+APK 位于 `app/build/outputs/apk/release/`。未配置签名时输出未签名 APK。
 
-每次构建会根据时间生成 `versionCode` 和 `versionName`，不需要手动改版本。Release 使用本机 debug 签名，要发布到应用商店请换成自己的签名。
+每次构建会根据时间生成 `versionCode` 和 `versionName`，不需要手动改版本。
+
+发布签名：
+
+1. 复制 `keystore.properties.example` 为 `keystore.properties`
+2. 填入 keystore 路径、store 密码、alias 和 key 密码
+3. 重新执行 `assembleRelease`
+
+`keystore.properties`、`*.jks`、`*.keystore` 已在 `.gitignore` 中排除，不要提交到仓库。
+
+GitHub Releases 页面提供构建好的 APK。切换到不同签名的构建前，需要先卸载旧版本。
 
 Shizuku API 13.1.5 的 AAR 已放在 `app/libs/`，构建时不需要额外下载。
 

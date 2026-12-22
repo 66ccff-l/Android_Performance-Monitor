@@ -622,7 +622,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="22dp"
             android:gravity="center"
-            android:text="仅供本机性能调试 · v1.0.0"
+            android:text="负载监视器 · v1.0.0"
             android:textColor="@color/text_faint"
             android:textSize="10sp" />
 
