@@ -1,6 +1,6 @@
 # 负载监视器
 
-一个不需要电脑的 Android 性能悬浮窗，用 Root 或 Shizuku 读取 `/proc` 和 sysfs，在游戏上方显示实时数据。
+不想用scene又想看游戏负载，仿照scene的负载监视器制作，用 Root 或 Shizuku 读取 `/proc` 和 sysfs，在游戏上方显示实时数据。
 
 ## 功能
 
