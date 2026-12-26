@@ -56,7 +56,7 @@ public final class DeviceProfile {
                 for f in /sys/devices/system/cpu/bus_dcvs/DDR/cur_freq /sys/class/devfreq/*ddr*/cur_freq /sys/class/devfreq/*DDR*/cur_freq; do
                   [ -f "$f" ] && echo "DDRFILE|$f"
                 done
-                for f in /sys/devices/platform/soc/*/drm/card*/card*-sde-crtc-0/measured_fps /sys/class/drm/card*/card*-sde-crtc-0/measured_fps; do
+                for f in /sys/class/drm/*/measured_fps /sys/devices/platform/soc/*/drm/card*/*/measured_fps /sys/devices/virtual/graphics/fb*/measured_fps; do
                   [ -f "$f" ] && echo "FPSFILE|$f"
                 done
                 DBG=$(awk '$3=="debugfs"{print $2; exit}' /proc/mounts 2>/dev/null)
@@ -138,7 +138,12 @@ public final class DeviceProfile {
                     break;
                 }
                 case "FPSFILE": {
-                    if (p.fpsPath == null) p.fpsPath = f[1].trim();
+                    // Prefer the primary CRTC: kernels name the class device either
+                    // "sde-crtc-0" or "card0-sde-crtc-0" depending on version.
+                    String path = f[1].trim();
+                    if (p.fpsPath == null || path.endsWith("sde-crtc-0/measured_fps")) {
+                        p.fpsPath = path;
+                    }
                     break;
                 }
                 case "DDRMEAS": {
